@@ -53,6 +53,22 @@ function openSettings() {
 }
 function closeSettings() { sheet.hidden = true; }
 
+const toggleAuth = document.getElementById("toggleAuth");
+toggleAuth.addEventListener("click", () => {
+  const input = form.authToken;
+  const show = toggleAuth.querySelector(".eye-show");
+  const hide = toggleAuth.querySelector(".eye-hide");
+  if (input.type === "password") {
+    input.type = "text";
+    show.hidden = true;
+    hide.hidden = false;
+  } else {
+    input.type = "password";
+    show.hidden = false;
+    hide.hidden = true;
+  }
+});
+
 form.addEventListener("submit", e => {
   e.preventDefault();
   const data = Object.fromEntries(new FormData(form).entries());

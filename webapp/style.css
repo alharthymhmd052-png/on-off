@@ -217,6 +217,26 @@ body.is-on .status .dot { background: #22c55e; box-shadow: 0 0 10px #22c55e; }
 }
 #settingsForm input:focus { border-color: #06b6d4; }
 
+.input-wrap { position: relative; }
+.input-wrap input { width: 100%; padding-inline-start: 46px; }
+.eye-btn {
+  position: absolute;
+  inset-inline-start: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  color: rgba(255,255,255,.55);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  border-radius: 10px;
+}
+.eye-btn:active { transform: translateY(-50%) scale(.9); background: rgba(255,255,255,.08); }
+.eye-btn svg[hidden] { display: none; }
+
 .save {
   background: linear-gradient(180deg, #06b6d4, #0891b2);
   color: #fff;
