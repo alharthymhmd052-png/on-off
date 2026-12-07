@@ -1,0 +1,58 @@
+name: Build unsigned IPA
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode_15.4.app
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        working-directory: ios-app
+        run: xcodegen generate
+
+      - name: Build app (unsigned)
+        working-directory: ios-app
+        run: |
+          set -eo pipefail
+          xcodebuild \
+            -project OnOff.xcodeproj \
+            -scheme OnOff \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            ONLY_ACTIVE_ARCH=NO \
+            clean build
+
+      - name: Package unsigned IPA
+        working-directory: ios-app
+        run: |
+          set -eo pipefail
+          APP_PATH="build/Build/Products/Release-iphoneos/on-off.app"
+          if [ ! -d "$APP_PATH" ]; then
+            APP_PATH=$(find build/Build/Products -type d -name "*.app" | head -n1)
+          fi
+          mkdir -p Payload
+          cp -R "$APP_PATH" Payload/
+          zip -qr OnOff-unsigned.ipa Payload
+          ls -lh OnOff-unsigned.ipa
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: OnOff-unsigned-ipa
+          path: ios-app/OnOff-unsigned.ipa
+          retention-days: 90

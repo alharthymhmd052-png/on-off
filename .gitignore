@@ -1,0 +1,8 @@
+pc-agent/config.json
+pc-agent/agent.log
+pc-agent/__pycache__/
+ios-app/OnOff.xcodeproj/
+ios-app/build/
+ios-app/Payload/
+ios-app/*.ipa
+.DS_Store
